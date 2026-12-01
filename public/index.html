@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savdo uz — onlayn market</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f4f8;--card:#fff;--ink:#1c1b22;--mute:#6f6e7a;--brand:#7000ff;--brand2:#5a00d1;--line:#e4e3ec;--ok:#12a150;--err:#d92d4a;--soft:#efe5ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15141b;--card:#201f29;--ink:#f1f0f6;--mute:#a09fb0;--line:#33323f;--soft:#2c2142}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hidden{display:none!important}
+
+/* kirish */
+#auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,var(--brand) 0 46%,var(--bg) 46%)}
+.box{width:100%;max-width:400px;background:var(--card);border-radius:22px;padding:28px 24px;box-shadow:0 18px 50px rgba(40,0,100,.25)}
+.logo{font-weight:800;font-size:30px;color:var(--brand);letter-spacing:-.5px}
+.logo b{background:var(--brand);color:#fff;border-radius:8px;padding:0 8px;margin-right:6px}
+.box h1{font-size:22px;margin:18px 0 6px}
+.box p{color:var(--mute);font-size:14px;line-height:1.5}
+.phone{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;margin:18px 0 6px;overflow:hidden;background:var(--bg)}
+.phone:focus-within{border-color:var(--brand)}
+.phone span{padding:0 4px 0 14px;font-weight:800;font-size:18px}
+.phone input{flex:1;border:0;background:transparent;padding:15px 14px 15px 4px;font-size:18px;font-weight:700;outline:0;letter-spacing:.5px;min-width:0}
+.btn{width:100%;background:var(--brand);color:#fff;font-weight:800;padding:15px;border-radius:14px;font-size:16px;margin-top:12px}
+.btn:hover{background:var(--brand2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;color:var(--brand);font-weight:700;padding:8px 0;font-size:14px}
+.err{color:var(--err);font-size:13px;min-height:18px;font-weight:700}
+.codes{display:flex;gap:8px;justify-content:space-between;margin:18px 0 6px}
+.codes input{width:100%;min-width:0;aspect-ratio:1/1.15;text-align:center;font-size:24px;font-weight:800;border:2px solid var(--line);border-radius:12px;background:var(--bg);outline:0}
+.codes input:focus{border-color:var(--brand)}
+.sms{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13px;margin-top:14px;line-height:1.5}
+.sms b{font-size:20px;letter-spacing:4px;color:var(--brand)}
+
+/* do'kon */
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.bar .logo{font-size:24px}
+.search{flex:1;display:flex;background:var(--bg);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.search:focus-within{border-color:var(--brand)}
+.search input{flex:1;border:0;background:transparent;padding:11px 14px;outline:0;min-width:0}
+.pill{background:var(--soft);color:var(--brand);font-weight:800;border-radius:12px;padding:10px 14px;white-space:nowrap}
+.cats{max-width:1180px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px}
+.cats button{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.cats button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+main{max-width:1180px;margin:auto;padding:18px 16px 60px}
+.hero{background:linear-gradient(120deg,var(--brand),#a45bff);color:#fff;border-radius:20px;padding:26px 24px;margin-bottom:22px}
+.hero h2{font-size:26px;letter-spacing:-.4px}
+.hero p{opacity:.9;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.item{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.pic{aspect-ratio:1/1;display:grid;place-items:center;font-size:68px;background:var(--soft);position:relative}
+.sale{position:absolute;left:8px;top:8px;background:#ff2d55;color:#fff;font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px}
+.info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-size:14px;font-weight:700;line-height:1.3}
+.rate{font-size:12px;color:var(--mute)}
+.old{font-size:12px;color:var(--mute);text-decoration:line-through}
+.price{font-weight:800;font-size:17px}
+.add{margin-top:auto;background:var(--soft);color:var(--brand);font-weight:800;padding:10px;border-radius:10px}
+.add:hover{background:var(--brand);color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+
+/* savat */
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:8}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--card);z-index:9;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#drawer h3{padding:18px;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+#drawer h3 button{background:var(--bg);width:36px;height:36px;border-radius:50%;font-size:18px}
+#lines{flex:1;overflow:auto;padding:0 18px}
+.line{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .e{font-size:34px;background:var(--soft);border-radius:12px;width:54px;height:54px;display:grid;place-items:center}
+.line .t{flex:1;font-size:14px;font-weight:700}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--bg);font-weight:800}
+.foot{padding:18px;border-top:1px solid var(--line);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.sum{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;z-index:20;font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- 1) Kirish: telefon raqam -->
+<section id="auth">
+  <div class="box">
+    <div class="logo"><b>S</b>avdo uz</div>
+
+    <div id="stepPhone">
+      <h1>Kirish yoki roʻyxatdan oʻtish</h1>
+      <p>Telefon raqamingizni yozing. Tasdiqlash kodi Telegram orqali yuboriladi.</p>
+      <label class="phone" for="phone">
+        <span>+998</span>
+        <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" maxlength="12">
+      </label>
+      <div class="err" id="phoneErr"></div>
+      <button class="btn" id="sendBtn" disabled>Kod yuborish</button>
+    </div>
+
+    <div id="stepCode" class="hidden">
+      <h1>Kodni kiriting</h1>
+      <p>6 xonali kod <b id="shownPhone"></b> raqami uchun Telegram botga yuboriladi.</p>
+      <div class="codes" id="codes">
+        <input inputmode="numeric" maxlength="1" aria-label="1-raqam"><input inputmode="numeric" maxlength="1" aria-label="2-raqam"><input inputmode="numeric" maxlength="1" aria-label="3-raqam"><input inputmode="numeric" maxlength="1" aria-label="4-raqam"><input inputmode="numeric" maxlength="1" aria-label="5-raqam"><input inputmode="numeric" maxlength="1" aria-label="6-raqam">
+      </div>
+      <div class="err" id="codeErr"></div>
+      <div class="sms" id="demoSms"></div>
+      <button class="btn" id="checkBtn" disabled>Tasdiqlash</button>
+      <button class="link" id="resend">Kodni qayta yuborish</button>
+      <button class="link" id="changeNum" style="float:right">Raqamni oʻzgartirish</button>
+    </div>
+  </div>
+</section>
+
+<!-- 2) Do'kon -->
+<div id="shop" class="hidden">
+  <header>
+    <div class="bar">
+      <div class="logo"><b>S</b>avdo uz</div>
+      <label class="search"><input id="q" type="search" placeholder="Tovarlarni qidirish" aria-label="Qidirish"></label>
+      <button class="pill" id="cartBtn">Savat <span id="cnt">0</span></button>
+      <button class="pill" id="logout" title="Chiqish">Chiqish</button>
+    </div>
+    <div class="cats" id="cats"></div>
+  </header>
+  <main>
+    <div class="hero"><h2>Bugungi chegirmalar</h2><p id="hello">Xush kelibsiz!</p></div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<div id="shade" class="hidden"></div>
+<aside id="drawer" class="hidden" aria-label="Savat">
+  <h3>Savat <button id="close" aria-label="Yopish">✕</button></h3>
+  <div id="lines"></div>
+  <div class="foot">
+    <div class="sum"><span>Jami</span><span id="total">0 soʻm</span></div>
+    <button class="btn" id="order">Buyurtma berish</button>
+  </div>
+</aside>
+<div id="toast" class="hidden"></div>
+
+<script>
+/* ===== SMS yuborish =====
+   Haqiqiy SMS yuborish uchun server kerak (masalan Eskiz.uz yoki Playmobile).
+   Brauzerdan toʻgʻridan-toʻgʻri SMS yuborib boʻlmaydi. Shu sababli hozir DEMO rejim:
+   kod ekranda koʻrsatiladi. Server tayyor boʻlsa, DEMO = false qiling va SMS_ENDPOINT ga
+   oʻz serveringiz manzilini yozing: u { phone } qabul qilib, raqamga kod yuborishi kerak. */
+const DEMO = true;
+const SMS_ENDPOINT = "";
+
+const $ = s => document.querySelector(s);
+const store = {
+  get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
+  set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k) }catch(e){} }
+};
+
+let digits = "", sentCode = "", sentAt = 0, tries = 0;
+
+/* --- telefon maydoni: faqat 9 ta raqam, 90 123 45 67 koʻrinishida --- */
+const phone = $("#phone");
+function fmt(d){
+  const p=[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean);
+  return p.join(" ");
+}
+phone.addEventListener("input",()=>{
+  digits = phone.value.replace(/\D/g,"").replace(/^998/,"").slice(0,9);
+  phone.value = fmt(digits);
+  $("#sendBtn").disabled = digits.length !== 9;
+  $("#phoneErr").textContent = "";
+});
+phone.addEventListener("keydown",e=>{ if(e.key==="Enter") sendCode(); });
+$("#sendBtn").onclick = sendCode;
+
+let sid = "";
+async function sendCode(){
+  if(digits.length !== 9){ $("#phoneErr").textContent = "Raqam 9 ta raqamdan iborat boʻlishi kerak"; return; }
+  try{
+    const r = await fetch("/api/send-code",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:"998"+digits})});
+    const d = await r.json(); if(!r.ok) throw 0;
+    sid = d.sid;
+    $("#demoSms").classList.remove("hidden");
+    $("#demoSms").innerHTML = '1) <a href="'+d.link+'" target="_blank" rel="noopener"><b>Telegram botni oching</b></a><br>2) <b>Start</b> bosib, raqamingizni ulashing<br>3) Bot yuborgan 6 xonali kodni shu yerga kiriting';
+    window.open(d.link,"_blank");
+  }catch(e){ $("#phoneErr").textContent = "Yuborilmadi. Qayta urinib koʻring"; return; }
+  $("#shownPhone").textContent = "+998 " + fmt(digits);
+  $("#stepPhone").classList.add("hidden");
+  $("#stepCode").classList.remove("hidden");
+  $("#codeErr").textContent = "";
+  const boxes = [...document.querySelectorAll("#codes input")];
+  boxes.forEach(b=>b.value=""); boxes[0].focus(); $("#checkBtn").disabled = true;
+}
+/* --- 6 xonali kod kataklari --- */
+const boxes = [...document.querySelectorAll("#codes input")];
+boxes.forEach((b,i)=>{
+  b.addEventListener("input",()=>{
+    b.value = b.value.replace(/\D/g,"").slice(-1);
+    if(b.value && boxes[i+1]) boxes[i+1].focus();
+    update();
+  });
+  b.addEventListener("keydown",e=>{
+    if(e.key==="Backspace" && !b.value && boxes[i-1]) boxes[i-1].focus();
+    if(e.key==="Enter") verify();
+  });
+  b.addEventListener("paste",e=>{
+    const t=(e.clipboardData.getData("text")||"").replace(/\D/g,"").slice(0,6);
+    if(!t) return; e.preventDefault();
+    boxes.forEach((x,j)=>x.value=t[j]||""); update();
+  });
+});
+function update(){ $("#checkBtn").disabled = boxes.map(b=>b.value).join("").length !== 6; $("#codeErr").textContent=""; }
+$("#checkBtn").onclick = verify;
+async function verify(){
+  const code = boxes.map(b=>b.value).join("");
+  if(code.length !== 6) return;
+  try{
+    const r = await fetch("/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sid,code})});
+    const d = await r.json();
+    if(!r.ok){ $("#codeErr").textContent = d.error || "Kod notoʻgʻri"; return; }
+  }catch(e){ $("#codeErr").textContent = "Server bilan aloqa yoʻq"; return; }
+  store.set("bozor_user", digits);
+  enter();
+}
+$("#resend").onclick = sendCode;
+$("#changeNum").onclick = ()=>{ $("#stepCode").classList.add("hidden"); $("#stepPhone").classList.remove("hidden"); phone.focus(); };
+
+/* ===== Do'kon ===== */
+const PRODUCTS = [
+ {id:1,n:"Simsiz quloqchin Pro",e:"🎧",p:249000,o:329000,c:"Elektronika",r:4.8},
+ {id:2,n:"Smartfon 128 GB",e:"📱",p:2490000,o:2890000,c:"Elektronika",r:4.7},
+ {id:3,n:"Aqlli soat",e:"⌚",p:459000,o:599000,c:"Elektronika",r:4.6},
+ {id:4,n:"Noutbuk 15.6″",e:"💻",p:5990000,o:6590000,c:"Elektronika",r:4.9},
+ {id:5,n:"Erkaklar krossovkasi",e:"👟",p:329000,o:429000,c:"Kiyim",r:4.5},
+ {id:6,n:"Ayollar koʻylagi",e:"👗",p:189000,o:259000,c:"Kiyim",r:4.4},
+ {id:7,n:"Paxtali futbolka",e:"👕",p:79000,o:99000,c:"Kiyim",r:4.6},
+ {id:8,n:"Elektr choynak 1.7 L",e:"🫖",p:159000,o:219000,c:"Uy-roʻzgʻor",r:4.7},
+ {id:9,n:"Mikroto‘lqinli pech",e:"🍲",p:899000,o:1090000,c:"Uy-roʻzgʻor",r:4.6},
+ {id:10,n:"Choʻyan qozon 5 L",e:"🍳",p:249000,o:329000,c:"Uy-roʻzgʻor",r:4.8},
+ {id:11,n:"Bolalar konstruktori",e:"🧩",p:139000,o:189000,c:"Bolalar",r:4.9},
+ {id:12,n:"Yumshoq oʻyinchoq ayiq",e:"🧸",p:99000,o:139000,c:"Bolalar",r:4.8},
+ {id:13,n:"Yuz uchun krem",e:"🧴",p:119000,o:159000,c:"Goʻzallik",r:4.5},
+ {id:14,n:"Atir 50 ml",e:"🌸",p:299000,o:399000,c:"Goʻzallik",r:4.7}
+];
+const CATS = ["Hammasi",...new Set(PRODUCTS.map(p=>p.c))];
+let cat = "Hammasi", cart = {};
+try{ cart = JSON.parse(store.get("bozor_cart")||"{}") || {}; }catch(e){ cart = {}; }
+const money = n => n.toLocaleString("ru-RU").replace(/\u00a0/g," ") + " soʻm";
+
+function renderCats(){
+  $("#cats").innerHTML = CATS.map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+  $("#cats").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderCats();renderGrid();});
+}
+function renderGrid(){
+  const q = $("#q").value.trim().toLowerCase();
+  const list = PRODUCTS.filter(p=>(cat==="Hammasi"||p.c===cat)&&p.n.toLowerCase().includes(q));
+  $("#grid").innerHTML = list.length ? list.map(p=>`
+    <article class="item">
+      <div class="pic" aria-hidden="true">${p.e}<span class="sale">−${Math.round((1-p.p/p.o)*100)}%</span></div>
+      <div class="info">
+        <div class="name">${p.n}</div>
+        <div class="rate">★ ${p.r}</div>
+        <div><div class="old">${money(p.o)}</div><div class="price">${money(p.p)}</div></div>
+        <button class="add" data-id="${p.id}">Savatga qoʻshish</button>
+      </div>
+    </article>`).join("") : `<div class="empty">Hech narsa topilmadi. Boshqa soʻz bilan qidirib koʻring.</div>`;
+  $("#grid").querySelectorAll(".add").forEach(b=>b.onclick=()=>{ add(+b.dataset.id,1); toast("Savatga qoʻshildi"); });
+}
+function add(id,d){
+  cart[id] = (cart[id]||0)+d;
+  if(cart[id]<=0) delete cart[id];
+  store.set("bozor_cart", JSON.stringify(cart));
+  renderCart();
+}
+function renderCart(){
+  const ids = Object.keys(cart);
+  let total = 0, count = 0;
+  $("#lines").innerHTML = ids.length ? ids.map(id=>{
+    const p = PRODUCTS.find(x=>x.id==id); if(!p) return "";
+    total += p.p*cart[id]; count += cart[id];
+    return `<div class="line"><div class="e">${p.e}</div><div class="t">${p.n}<div class="rate">${money(p.p)}</div>
+      <div class="qty"><button data-d="-1" data-id="${id}" aria-label="Kamaytirish">−</button><span>${cart[id]}</span><button data-d="1" data-id="${id}" aria-label="Koʻpaytirish">+</button></div></div></div>`;
+  }).join("") : `<div class="empty">Savat boʻsh. Tovar tanlang.</div>`;
+  $("#lines").querySelectorAll(".qty button").forEach(b=>b.onclick=()=>add(+b.dataset.id,+b.dataset.d));
+  $("#total").textContent = money(total); $("#cnt").textContent = count;
+  $("#order").disabled = !count;
+}
+function openCart(o){ $("#drawer").classList.toggle("hidden",!o); $("#shade").classList.toggle("hidden",!o); }
+$("#cartBtn").onclick = ()=>openCart(true);
+$("#close").onclick = $("#shade").onclick = ()=>openCart(false);
+$("#order").onclick = ()=>{ cart = {}; store.set("bozor_cart","{}"); renderCart(); openCart(false); toast("Buyurtma qabul qilindi. Rahmat!"); };
+$("#q").addEventListener("input",renderGrid);
+$("#logout").onclick = ()=>{ store.del("bozor_user"); location.reload(); };
+
+let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.remove("hidden"); clearTimeout(tt); tt=setTimeout(()=>t.classList.add("hidden"),1800); }
+
+function enter(){
+  const d = store.get("bozor_user") || digits;
+  $("#auth").classList.add("hidden"); $("#shop").classList.remove("hidden");
+  $("#hello").textContent = "Xush kelibsiz, +998 " + fmt(d) + ". Ikki kun ichida bepul yetkazib berish.";
+  renderCats(); renderGrid(); renderCart();
+}
+if(store.get("bozor_user")) enter(); else phone.focus();
+</script>
+</body>
+</html>
